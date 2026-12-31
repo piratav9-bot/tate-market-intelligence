@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TATE Market Intelligence</title>
+
 <style>
 :root {
   --bg:#0b1220;
@@ -15,193 +16,239 @@
   --text:#f5f7fb;
   --muted:#aab6c8;
 }
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font:16px Arial,sans-serif;padding:30px 18px;
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(circle at 80% 0%,#203552,transparent 32%),var(--bg);
+  font:16px Arial,sans-serif;
+  color:var(--text);
 }
-main{max-width:1100px;margin:auto}
-.brand{color:var(--gold);font-weight:bold;letter-spacing:2px}
-h1{font-size:clamp(32px,6vw,55px);margin:18px 0}
-h1 span{color:var(--gold)}
-.lead{color:var(--muted);line-height:1.6}
-.panel{
- background:var(--panel);border:1px solid #2c3d56;
- border-radius:18px;padding:24px;margin-top:28px
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:35px 22px;
 }
-.search{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-input,select{
- background:#0b1220;color:white;border:1px solid #40516c;
- border-radius:9px;padding:14px;font-size:16px;
+.brand {
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:3px;
 }
-input{flex:1;min-width:220px}
-button{
- background:var(--gold);color:#101827;border:0;
- border-radius:9px;padding:14px 22px;
- font-weight:bold;cursor:pointer;font-size:15px
+h1 {font-size:clamp(36px,7vw,62px)}
+h1 span {color:var(--gold)}
+.lead {font-size:20px;color:var(--muted);max-width:750px}
+.panel {
+  background:rgba(18,29,48,.9);
+  border:1px solid #2c3d56;
+  border-radius:18px;
+  padding:26px;
+  margin-top:30px;
 }
-button:disabled{opacity:.5;cursor:wait}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.quick button{background:#263954;color:white;padding:9px 13px}
-.stats{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
- gap:12px;margin-top:20px
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+  margin-top:18px;
 }
-.stat{background:var(--card);padding:16px;border-radius:12px}
-.stat strong{display:block;font-size:25px;color:var(--gold);margin-top:8px}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:15px;margin-top:20px
+article {
+  background:var(--card);
+  border:1px solid #2c405c;
+  border-radius:12px;
+  padding:18px;
 }
-.product{
- background:var(--card);border:1px solid #2c405c;
- border-radius:13px;overflow:hidden
+article h3 {margin:0 0 8px}
+article p {color:var(--muted);line-height:1.6}
+input,select {
+  background:#0b1220;
+  color:white;
+  border:1px solid #40516b;
+  border-radius:8px;
+  padding:14px;
+  font-size:16px;
 }
-.product img{width:100%;height:180px;object-fit:contain;background:white}
-.info{padding:15px}
-.info h3{font-size:16px;line-height:1.4}
-.price{font-size:23px;color:var(--gold);font-weight:bold}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.product a{display:inline-block;margin-top:12px;color:#65adff}
-.status{margin-top:18px;color:var(--muted);line-height:1.5}
-.note{border-top:1px solid #2c3d56;padding-top:18px;margin-top:30px;color:var(--muted);font-size:13px}
+button {
+  background:var(--gold);
+  color:#111827;
+  border:0;
+  border-radius:8px;
+  padding:14px 22px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover {opacity:.85}
+.searchbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.searchbar input {flex:1;min-width:200px}
+.result {
+  display:grid;
+  grid-template-columns:100px 1fr;
+  gap:16px;
+  align-items:center;
+}
+.result img {
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  background:white;
+  border-radius:8px;
+}
+.price {color:var(--gold);font-size:21px;font-weight:bold}
+a {color:#66aaff}
+.status {color:var(--muted);margin-top:18px}
+.note {color:var(--muted);font-size:13px;margin-top:30px}
+@media(max-width:500px) {
+  .result {grid-template-columns:75px 1fr}
+  .result img {width:75px;height:75px}
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <div class="brand">TATE · RADAR COMERCIAL</div>
+
 <h1>MARKET <span>INTELLIGENCE</span></h1>
-<p class="lead">Investigación comercial de productos, vendedores y precios de Mercado Libre Argentina.</p>
+
+<p class="lead">
+Herramienta de investigación comercial orientada a detectar
+oportunidades en madera, decoración y productos artesanales
+en el mercado argentino.
+</p>
 
 <section class="panel">
-<h2>Radar de productos</h2>
-<p class="lead">Buscá publicaciones reales para investigar el mercado.</p>
+<h2>¿Qué buscamos?</h2>
+<p>Investigar competidores, comparar precios y encontrar oportunidades comerciales.</p>
 
-<div class="search">
-<input id="query" placeholder="Ej: casitas para pájaros" value="casitas para pájaros">
-<button id="searchBtn" onclick="buscar()">BUSCAR</button>
+<div class="grid">
+<article>
+<h3>Radar de productos</h3>
+<p>Exploración de categorías y palabras clave.</p>
+</article>
+<article>
+<h3>Análisis de precios</h3>
+<p>Comparación de precios de publicaciones.</p>
+</article>
+<article>
+<h3>Seguimiento</h3>
+<p>Registro de cambios en publicaciones.</p>
+</article>
+<article>
+<h3>Oportunidades</h3>
+<p>Identificación de productos para fabricar.</p>
+</article>
+</div>
+</section>
+
+<section class="panel">
+<h2>🔎 RADAR DE PRODUCTOS</h2>
+<p>Buscá productos en Mercado Libre Argentina.</p>
+
+<form id="searchForm" class="searchbar">
+<input id="query" type="search"
+placeholder="Ej: casitas para pájaros"
+required>
+<button type="submit">BUSCAR</button>
+</form>
+
+<div id="status" class="status">
+Esperando una búsqueda...
 </div>
 
-<div class="quick">
-<button onclick="rapido('casitas para pájaros')">Casitas</button>
-<button onclick="rapido('decoración de madera')">Decoración</button>
-<button onclick="rapido('tablas de madera para cocina')">Tablas</button>
-<button onclick="rapido('estantes de madera')">Estantes</button>
-<button onclick="rapido('artesanías de madera')">Artesanías</button>
-</div>
-
-<div class="stats">
-<div class="stat">Publicaciones encontradas<strong id="total">0</strong></div>
-<div class="stat">Precio promedio<strong id="promedio">$0</strong></div>
-<div class="stat">Precio más bajo<strong id="minimo">$0</strong></div>
-<div class="stat">Precio más alto<strong id="maximo">$0</strong></div>
-</div>
-
-<div id="status" class="status">Escribí un producto y presioná BUSCAR.</div>
 <div id="results" class="grid"></div>
 </section>
 
-<div class="note">
-TATE MARKET INTELLIGENCE · Herramienta independiente de investigación comercial.
-Los precios corresponden a los resultados consultados y pueden cambiar.
-Los datos de ventas se muestran solamente cuando están disponibles en la respuesta.
-</div>
+<p class="note">
+TATE es un proyecto independiente de investigación comercial.
+Las búsquedas utilizan información pública disponible mediante
+la API de Mercado Libre.
+</p>
+
 </main>
 
 <script>
-const moneda = n => new Intl.NumberFormat('es-AR',{
- style:'currency',currency:'ARS',maximumFractionDigits:0
-}).format(n || 0);
+const form = document.getElementById("searchForm");
+const query = document.getElementById("query");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
 
-function rapido(texto){
- document.getElementById('query').value=texto;
- buscar();
-}
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-async function buscar(){
- const query=document.getElementById('query').value.trim();
- if(!query){alert('Escribí un producto para buscar');return;}
+  const term = query.value.trim();
+  if (!term) return;
 
- const btn=document.getElementById('searchBtn');
- const status=document.getElementById('status');
- const results=document.getElementById('results');
+  statusBox.textContent = "Buscando publicaciones...";
+  resultsBox.innerHTML = "";
 
- btn.disabled=true;
- status.textContent='Buscando publicaciones en Mercado Libre...';
- results.innerHTML='';
+  try {
+    const url =
+      "https://api.mercadolibre.com/sites/MLA/search?q=" +
+      encodeURIComponent(term) + "&limit=20";
 
- try{
-  const url='https://api.mercadolibre.com/sites/MLA/search?q='+
-  encodeURIComponent(query)+'&limit=30';
+    const response = await fetch(url);
 
-  const response=await fetch(url);
-  if(!response.ok) throw new Error('La API respondió con error '+response.status);
+    if (!response.ok) {
+      throw new Error("Mercado Libre respondió con error " + response.status);
+    }
 
-  const data=await response.json();
-  const items=data.results || [];
+    const data = await response.json();
 
-  if(!items.length){
-   status.textContent='No encontramos publicaciones para esa búsqueda.';
-   actualizar([]);
-   return;
+    if (!data.results || data.results.length === 0) {
+      statusBox.textContent = "No encontramos publicaciones.";
+      return;
+    }
+
+    statusBox.textContent =
+      "Encontramos " + data.paging.total +
+      " publicaciones. Mostrando las primeras " +
+      data.results.length + ".";
+
+    data.results.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "result";
+
+      const img = document.createElement("img");
+      img.src = item.thumbnail || "";
+      img.alt = item.title;
+
+      const info = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent = new Intl.NumberFormat("es-AR", {
+        style:"currency",
+        currency:item.currency_id || "ARS",
+        maximumFractionDigits:0
+      }).format(item.price);
+
+      const seller = document.createElement("p");
+      seller.textContent =
+        "Vendedor: " + (item.seller?.nickname || "No informado");
+
+      const link = document.createElement("a");
+      link.href = item.permalink;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Ver publicación";
+
+      info.append(title, price, seller, link);
+      card.append(img, info);
+      resultsBox.append(card);
+    });
+
+  } catch (error) {
+    statusBox.textContent =
+      "No pudimos completar la búsqueda: " + error.message +
+      ". Revisaremos la conexión con Mercado Libre.";
   }
-
-  actualizar(items);
-  status.textContent='Se encontraron '+items.length+
-  ' publicaciones. Resultados obtenidos de Mercado Libre.';
-
-  results.innerHTML=items.map(item=>{
-   const imagen=item.thumbnail || '';
-   const vendedor=item.seller?.nickname || 'No informado';
-   const ventas=typeof item.sold_quantity==='number'
-    ? 'Vendidos: '+item.sold_quantity
-    : 'Ventas no informadas';
-   return `
-   <article class="product">
-    <img src="${imagen}" alt="Producto" loading="lazy"
-     onerror="this.style.display='none'">
-    <div class="info">
-     <h3>${escapar(item.title)}</h3>
-     <div class="price">${moneda(item.price)}</div>
-     <p class="muted">Vendedor: ${escapar(vendedor)}</p>
-     <p class="muted">${ventas}</p>
-     <p class="muted">Disponibles: ${item.available_quantity ?? 'No informado'}</p>
-     <a href="${item.permalink}" target="_blank" rel="noopener">
-      VER PUBLICACIÓN ↗
-     </a>
-    </div>
-   </article>`;
-  }).join('');
-
- }catch(error){
-  status.textContent='No pudimos conectar con Mercado Libre. Puede haber un bloqueo de acceso o un problema de conexión. Detalle: '+error.message;
-  actualizar([]);
- }finally{
-  btn.disabled=false;
- }
-}
-
-function actualizar(items){
- const precios=items.map(x=>Number(x.price)).filter(x=>x>0);
- document.getElementById('total').textContent=items.length;
- document.getElementById('promedio').textContent=
-  precios.length?moneda(precios.reduce((a,b)=>a+b,0)/precios.length):'$0';
- document.getElementById('minimo').textContent=
-  precios.length?moneda(Math.min(...precios)):'$0';
- document.getElementById('maximo').textContent=
-  precios.length?moneda(Math.max(...precios)):'$0';
-}
-
-function escapar(value){
- return String(value ?? '').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- })[c]);
-}
-
-document.getElementById('query').addEventListener('keydown',e=>{
- if(e.key==='Enter')buscar();
 });
 </script>
+
 </body>
 </html>
